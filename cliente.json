@@ -1,0 +1,183 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
+  "id": "zen-boutique-apart-hotel",
+  "nombre": "Zen Boutique Apart Hotel",
+  "pais": "UY",
+  "idioma": "es",
+  "modo": "demo",
+  "whatsapp": "59892512725",
+  "instagram": "zenlapaloma",
+  "prefijoPedido": "ZN",
+  "supabase": {
+    "url": "",
+    "anonKey": ""
+  },
+  "marca": {
+    "logo": "img/logo.png",
+    "logoPanel": "img/logo-claro.png",
+    "favicon": "img/favicon.png",
+    "logoClaro": "img/logo-claro.png",
+    "isotipo": "",
+    "colores": {
+      "fondo": "#F4F2EC",
+      "superficie": "#FFFFFF",
+      "texto": "#161616",
+      "primario": "#161616",
+      "acento": "#2E6A8A",
+      "borde": "#DDD8CC"
+    },
+    "fuentes": {
+      "titulos": "'Shippori Mincho', Georgia, serif",
+      "texto": "'Poppins', system-ui, sans-serif",
+      "googleFonts": ""
+    },
+    "estilo": {
+      "forma": "redondeada",
+      "sombra": "suave",
+      "borde": "1px",
+      "mayusculas": false
+    }
+  },
+  "modulos": {
+    "carta": false,
+    "carrito": false,
+    "reservas": false,
+    "estadias": true,
+    "admin": true,
+    "cartaQR": false
+  },
+  "horarios": {
+    "lun": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ],
+    "mar": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ],
+    "mie": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ],
+    "jue": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ],
+    "vie": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ],
+    "sab": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ],
+    "dom": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ]
+  },
+  "pagos": {},
+  "textos": {
+    "estTitulo": "Reservá tu suite",
+    "estWA": "¡Hola Zen! Quiero reservar la {habitacion} del {llegada} al {salida} ({noches} noches, {huespedes} huéspedes). Soy {nombre}. Código {codigo}.",
+    "comentario": "Comentario (si viajan con chicos, si quieren la promo…)",
+    "estPedida": "¡Listo, te esperamos!",
+    "estPedidaSub": "Pedido {codigo}: {habitacion}, {llegada} → {salida}. Te respondemos por WhatsApp con la disponibilidad y la tarifa.",
+    "sinPrecio": "a confirmar"
+  },
+  "estadias": {
+    "habitaciones": [
+      {
+        "id": "spa",
+        "nombre": "Spa Suite",
+        "descripcion": "40 m² · jacuzzi doble y balcón al mar",
+        "capacidad": 4,
+        "foto": "img/u/spa-1-s.webp"
+      },
+      {
+        "id": "tranquilidad",
+        "nombre": "Suite Tranquilidad",
+        "descripcion": "40 m² · planta baja, deck y ducha de hidromasaje",
+        "capacidad": 4,
+        "foto": "img/u/tranquilidad-1-s.webp"
+      },
+      {
+        "id": "spa2",
+        "nombre": "Spa Suite 2 Ambientes",
+        "descripcion": "46 m² · 2 dormitorios y jacuzzi",
+        "capacidad": 5,
+        "foto": "img/u/spa2-1-s.webp"
+      }
+    ],
+    "tarifas": {
+      "base": {},
+      "temporadas": []
+    },
+    "sena": 0,
+    "minNoches": 1,
+    "maxNoches": 30,
+    "diasAdelante": 365,
+    "checkin": [
+      "14:00",
+      "23:00"
+    ],
+    "checkout": "11:00"
+  },
+  "destacados": [
+    {
+      "id": "promo",
+      "nombre": "Promo de la semana",
+      "ayuda": "Lo que pongas acá aparece arriba de todo en la web: el sello rojo, el detalle de la promo y la barra de la reserva.",
+      "campos": [
+        {
+          "id": "sello",
+          "label": "Sello (corto)"
+        },
+        {
+          "id": "vence",
+          "label": "Vence (corto, va en el sello)"
+        },
+        {
+          "id": "etiqueta",
+          "label": "Nombre de la promo"
+        },
+        {
+          "id": "titulo",
+          "label": "Título"
+        },
+        {
+          "id": "detalle",
+          "label": "Detalle",
+          "largo": true
+        },
+        {
+          "id": "otra",
+          "label": "Otra promo (opcional)",
+          "largo": true
+        }
+      ],
+      "valores": {
+        "sello": "4×2",
+        "vence": "hasta 21/12",
+        "etiqueta": "Diciembre en familia",
+        "titulo": "Se quedan 4, pagan 2",
+        "detalle": "Suite Tranquilidad, 2 noches: $ 7.000. Spa Suite con jacuzzi doble, 2 noches: $ 8.800. Desayuno a la carta en tu suite incluido.",
+        "otra": "Preventa de verano: 10 % off por transferencia o 5 % off con tarjeta, para 5 noches o más entre el 25/12 y el 28/02, pagando antes del 24/12."
+      }
+    }
+  ]
+}
