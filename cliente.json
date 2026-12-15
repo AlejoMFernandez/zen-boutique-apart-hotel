@@ -97,7 +97,8 @@
     "comentario": "Comentario (si viajan con chicos, si quieren la promo…)",
     "estPedida": "¡Listo, te esperamos!",
     "estPedidaSub": "Pedido {codigo}: {habitacion}, {llegada} → {salida}. Te respondemos por WhatsApp con la disponibilidad y la tarifa.",
-    "sinPrecio": "a confirmar"
+    "sinPrecio": "a confirmar",
+    "estHorarios": "Check-in de {desde} a {hasta} hs · salida hasta las {salida} hs"
   },
   "estadias": {
     "habitaciones": [
@@ -175,7 +176,7 @@
         "vence": "hasta 21/12",
         "etiqueta": "Diciembre en familia",
         "titulo": "Se quedan 4, pagan 2",
-        "detalle": "Suite Tranquilidad, 2 noches: $ 7.000. Spa Suite con jacuzzi doble, 2 noches: $ 8.800. Desayuno a la carta en tu suite incluido.",
+        "detalle": "Hasta 4 personas por el precio de 2. Suite Tranquilidad, 2 noches: $ 7.000. Spa Suite con jacuzzi doble, 2 noches: $ 8.800. Desayuno a la carta en tu suite incluido.",
         "otra": "Preventa de verano: 10 % off por transferencia o 5 % off con tarjeta, para 5 noches o más entre el 25/12 y el 28/02, pagando antes del 24/12."
       }
     }

@@ -29,7 +29,7 @@ const SUITES = [
 const SERV = [
   { n: 'Desayuno en tu suite', img: 'img/w-desayuno.webp', tag: 'Incluido', p: 'A la carta, a la hora que elijas.' },
   { n: 'Parrillero privado', img: 'img/w-parrilla.webp', tag: 'En cada suite', p: 'En tu balcón, con la primera leña de regalo.' },
-  { n: 'Pileta climatizada', img: 'img/w-pileta.webp', tag: 'Dic. a Turismo', p: '9 metros de largo, con escalón para los chicos.' },
+  { n: 'Pileta climatizada', img: 'img/w-pileta.webp', tag: 'Diciembre a Turismo', p: '9 metros de largo, con escalón para los chicos.' },
   { n: 'Servicio de playa', img: 'img/w-playa.webp', tag: 'Sin costo', p: 'Reposeras, sombrilla y toallas para Playa Anaconda.' },
   { n: 'Balcón al mar', img: 'img/w-balcon.webp', tag: 'En cada suite', p: 'Mesa afuera y el mar enfrente.' },
   { n: 'Lounge con fogón', img: 'img/w-fogon.webp', tag: 'Para todos', p: 'Fuego y cielo para las noches frescas.' },
@@ -38,7 +38,7 @@ const SERV = [
 ];
 const CATS = [
   { id: 'casa', nombre: 'La casa', n: 7 },
-  { id: 'pileta', nombre: 'Pileta', n: 4 },
+  { id: 'pileta', nombre: 'Pileta', n: 3 },
   { id: 'jardin', nombre: 'Jardín', n: 6 },
   { id: 'fogon', nombre: 'Fogón', n: 2 },
   { id: 'desayuno', nombre: 'Desayuno', n: 2 },
@@ -48,12 +48,16 @@ const CATS = [
 /* =========================================================
    UTILIDADES
    ========================================================= */
+let LQIP = {};
+const lqipListo = Promise.race([fetch('img/lqip.json').then(r => r.ok ? r.json() : {}).then(m => { LQIP = m || {}; }).catch(() => {}), espera(900)]);
+const previa = src => { const d = LQIP[src.replace(/-l\.webp$/, '-s.webp')] || LQIP[src]; return d ? `<span class="foto__previa" style="background-image:url('${d}')"></span>` : ''; };
 function foto(src, alt, { lazy = true, srcset, sizes } = {}) {
   const f = document.createElement('div'); f.className = 'foto';
   const i = new Image(); i.alt = alt || ''; i.decoding = 'async'; i.draggable = false; i.width = 1200; i.height = 900;
   if (lazy) i.loading = 'lazy';
   if (srcset) { i.srcset = srcset; i.sizes = sizes || '100vw'; }
   i.onload = () => f.classList.add('ok');
+  const pv = previa(src); if (pv) { f.insertAdjacentHTML('afterbegin', pv); f.classList.add('con-previa'); }
   i.src = src; f.append(i);
   if (i.complete && i.naturalWidth) f.classList.add('ok');
   return f;
@@ -128,7 +132,7 @@ function armarReserva() {
   lista.innerHTML = SUITES.map(s => `
     <div class="rs" data-rs="${s.id}">
       <button type="button" class="rs__elegir" aria-pressed="false" aria-label="Elegir ${s.nombre}"></button>
-      <div class="foto rs__foto"><img src="img/u/${s.id}-1-s.webp" alt="" width="200" height="150" loading="lazy" decoding="async"></div>
+      <div class="foto rs__foto${LQIP[`img/u/${s.id}-1-s.webp`] ? ' con-previa' : ''}">${previa(`img/u/${s.id}-1-s.webp`)}<img src="img/u/${s.id}-1-s.webp" alt="" width="200" height="150" loading="lazy" decoding="async"></div>
       <div class="rs__tx"><b>${s.nombre}</b><small>${s.corta} · ${s.capTxt}</small>
         <a class="rs__fotos" href="#suite-${s.id}" data-ver-suite="${s.id}">Ver las ${s.fotos} fotos</a></div>
       <span class="rs__check" aria-hidden="true"></span>
@@ -206,7 +210,7 @@ async function reservar() {
   const k = await cargarKit();
   if (k?.estadias) {
     k.estadias.abrir({ habitacion: R.suite, llegada: R.llegada, salida: R.salida });
-    setTimeout(() => { const d = $('.kit-pop .kit-est__datos'); d && d.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 450);
+    if (celu()) setTimeout(() => { const d = $('.kit-pop .kit-est__datos'); d && d.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 450);
   }
   else {
     const s = SUITES.find(x => x.id === R.suite);
@@ -297,7 +301,7 @@ function armarServicios() {
   const lista = $('#servicios'); if (!lista) return;
   lista.innerHTML = SERV.map((s, k) => `
     <li class="servicio" style="--d:${(k % 4) * 0.12}s">
-      <div class="servicio__foto foto"><img src="${s.img}" alt="${s.n}" width="560" height="373" loading="lazy" decoding="async"></div>
+      <div class="servicio__foto foto${LQIP[s.img] ? ' con-previa' : ''}">${previa(s.img)}<img src="${s.img}" alt="${s.n}" width="560" height="373" loading="lazy" decoding="async"></div>
       <div class="servicio__txt"><span class="servicio__tag${s.cargo ? ' cargo' : ''}">${s.tag}</span><h3>${s.n}</h3><p>${s.p}</p></div>
     </li>`).join('');
   $$('.servicio__foto img', lista).forEach(i => { const f = i.parentElement; const ok = () => f.classList.add('ok'); i.complete && i.naturalWidth ? ok() : (i.onload = ok); });
@@ -395,14 +399,16 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarPop(); });
 
-let heroVisible = true, resVisible = false;
+let heroVisible = true, resVisible = false, yAnt = 0, bajando = false;
 function actualizarDock() {
   if (abierto) return;
-  dock.classList.toggle('oculto', innerWidth < 1024 && (heroVisible || resVisible));
-  dock.classList.toggle('sobre', window.scrollY > 40);
+  const y = window.scrollY; if (Math.abs(y - yAnt) > 6) { bajando = y > yAnt; yAnt = y; }
+  const esconder = innerWidth < 1024 ? (heroVisible || resVisible) : (bajando && y > 300);
+  dock.classList.toggle('oculto', esconder);
+  dock.classList.toggle('sobre', y > 40);
 }
 new IntersectionObserver(([en]) => { heroVisible = en.intersectionRatio > 0.3; actualizarDock(); }, { threshold: [0, .3, .6] }).observe($('#inicio'));
-new IntersectionObserver(([en]) => { resVisible = en.isIntersecting; actualizarDock(); }, { threshold: 0.25 }).observe($('.res__caja'));
+new IntersectionObserver(([en]) => { resVisible = en.isIntersecting; actualizarDock(); }, { threshold: 0.1 }).observe($('.res__pie'));
 addEventListener('scroll', () => requestAnimationFrame(actualizarDock), { passive: true });
 
 /* ---------- mapa: se carga al acercarse ---------- */
@@ -418,9 +424,11 @@ const ponerMapa = () => {
 if (mapa) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); ponerMapa(); } }, { rootMargin: '600px' }).observe(mapa);
 
 /* ---------- arranque ---------- */
-armarReserva(); armarSuites(); armarServicios(); armarGaleria();
 const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visto'); io.unobserve(en.target); } }), { threshold: 0.15 });
-$$('.rv').forEach(el => io.observe(el));
+lqipListo.then(() => {
+  armarReserva(); armarSuites(); armarServicios(); armarGaleria();
+  $$('.rv').forEach(el => io.observe(el));
+});
 actualizarDock();
 if (html.classList.contains('con-intro')) intro().catch(() => html.classList.remove('con-intro')).finally(rotarFotos);
 else rotarFotos();

@@ -56,7 +56,7 @@ html.con-intro body{overflow:hidden}
 @media (hover:hover){.dock__menu:hover svg{transform:rotate(80deg)}}
 @media (min-width:1024px){
   .dock{left:auto;right:var(--pad);bottom:auto;top:22px;transform:none;background:transparent;box-shadow:none}
-  .dock.oculto{opacity:1;transform:none;pointer-events:auto}
+  .dock.oculto{opacity:0;transform:translateY(-20px);pointer-events:none}
   .dock.sobre{background:rgba(244,242,236,.96);box-shadow:0 10px 30px -14px rgba(22,22,22,.3)}
 }
 
@@ -183,7 +183,7 @@ section h2{font-size:clamp(34px,5vw,60px);text-wrap:balance}
 .foto img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;-webkit-user-drag:none;user-select:none}
 .foto.ok img{opacity:1}
 @keyframes brillo{to{background-position:-200% 0}}
-.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));z-index:95;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:12px;background:var(--tinta);color:#fff;font-size:15px;max-width:min(92vw,420px);transition:opacity .3s,transform .3s;pointer-events:none}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));z-index:95;transform:translate(-50%,-20px);box-shadow:0 12px 30px -10px rgba(0,0,0,.4);opacity:0;padding:12px 18px;border-radius:12px;background:var(--tinta);color:#fff;font-size:15px;max-width:min(92vw,420px);transition:opacity .3s,transform .3s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ================= RESERVAS ================= */
@@ -381,3 +381,25 @@ html.visor-abierto .dock{opacity:0;pointer-events:none}
 /* ================= KIT (popup de estadía con la marca) ================= */
 .kit-root{--kit-radius:16px}
 .kit-pop h2,.kit-pop__tit{font-family:var(--serif)!important;font-weight:500!important}
+
+/* vista previa borrosa mientras carga la foto */
+.foto.con-previa{animation:none;background:var(--bruma)}
+.foto__previa{position:absolute;inset:-10px;background-size:cover;background-position:center;filter:blur(12px);transform:scale(1.06);transition:opacity .5s}
+.foto.ok .foto__previa{opacity:0}
+.foto img{z-index:1}
+.foto:not(.servicio__foto) img{position:relative}
+/* galería: el mosaico se adapta a la cantidad de fotos */
+@media (min-width:768px){
+  .mosaico[data-n="2"]{grid-template-columns:1fr 1fr;grid-template-rows:clamp(300px,32vw,480px)}
+  .mosaico[data-n="2"] .foto:first-child{grid-row:auto}
+  .mosaico[data-n="3"]{grid-template-columns:2fr 1fr}
+  .mosaico[data-n="4"]{grid-template-columns:2fr 1fr 1fr}
+  .mosaico[data-n="4"] .foto:nth-child(4){grid-column:span 2}
+}
+/* cómo llegar en el celu: datos arriba, mapa abajo */
+@media (max-width:1023px){.llegar__txt{order:-1}}
+.pie__credito a{display:inline-block;padding:12px 4px}
+/* popup de estadía del kit con la marca */
+.kit-est__res>div:nth-child(3){display:none}
+.kit-pop .kit-est__acciones .kit-btn{background:var(--tinta)!important;color:#fff!important;border-color:var(--tinta)!important;border-radius:999px}
+@media (hover:hover){.kit-pop .kit-est__acciones .kit-btn:hover{background:var(--mar)!important;border-color:var(--mar)!important}}
